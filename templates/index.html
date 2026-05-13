@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طمأنينة | Tum'aninah</title>
+    <!-- Google Fonts for Arabic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- New Cherry Header Section -->
+        <header class="flower-header">
+            <div class="header-content">
+                <h1 class="main-title">ألا بذكر الله تطمئن القلوب</h1>
+                <h2 class="subtitle">❤ لطالبات العلم</h2>
+                <p class="description">كلمات تلامس القلب وترجح النفس</p>
+                <div class="signature">طمأنينة ❤</div>
+            </div>
+        </header>
+
+        <!-- Mode toggle buttons -->
+        <div class="mode-buttons">
+            <a href="/" class="mode-btn {% if mode != 'desktop' %}active{% endif %}">موبايل (عمودي)</a>
+            <a href="/desktop" class="mode-btn {% if mode == 'desktop' %}active{% endif %}">سطح المكتب (عريض)</a>
+        </div>
+
+        <!-- Pinterest Card Grid -->
+        <div class="pinterest-grid">
+            {% for citation in citations_aleatoires %}
+            <div class="card" style="background-image: url('{{ url_for('static', filename='images/' + images_aleatoires[loop.index0]) }}');">
+                <div class="card-content">
+                    <p class="arabic-quote">{{ citation.texte }}</p>
+                    {% if citation.source %}
+                    <p class="quote-source">{{ citation.source }}</p>
+                    {% endif %}
+                </div>
+                <div class="card-download">
+                    <a href="{{ url_for('download_image', img=images_aleatoires[loop.index0]) }}" class="download-btn" title="تحميل">
+                        <span>🍒</span>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Big Refresh Button (جديد) -->
+        <div class="bottom-button">
+            <a href="{% if mode == 'desktop' %}/desktop{% else %}/{% endif %}" class="btn-new">جديد 🌸</a>
+        </div>
+    </div>
+</body>
+
+</html>
